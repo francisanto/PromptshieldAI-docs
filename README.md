@@ -1,4 +1,4 @@
-PromptShield AI — Documentation
+# PromptShield AI — Documentation
 
 Offline platform documentation for **Guardvane / PromptShield AI**: local prompt security classification, architectural vulnerability risk assessment, credential redaction, implementation scope prediction, multi-criteria AI comparison (`foundation_model`, `ide_assistant`, `app_builder`), and deterministic prompt hardening.
 
