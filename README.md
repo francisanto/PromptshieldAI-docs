@@ -6,25 +6,6 @@ All security analysis, tokenization/costing heuristics, ranking, and prompt opti
 
 ---
 
-## Quick Start (Backend Repository)
-
-```bash
-# 1. Create / activate Python environment & install dependencies
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-
-# 2. Run the FastAPI server (http://localhost:8000/docs)
-.venv/bin/uvicorn main:app --reload --port 8000
-
-# 3. Launch Interactive CLIs
-./run_cli.sh                   # Main multi-menu workspace (cli.py)
-./run_workflow_cli.sh          # Guided end-to-end scope + comparison workflow (workflow_cli.py)
-
-# 4. Run the safe automated test suite (203 tests)
-.venv/bin/python -m pytest -v -k "not test_training_evaluation_harness"
-```
-
----
 
 ## Documentation Index
 
