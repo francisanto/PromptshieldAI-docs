@@ -14,3 +14,12 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     margin: 0;
 }
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background: #e8c9b5;
+    color: #292923;
+}

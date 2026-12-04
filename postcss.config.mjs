@@ -1,5 +1,5 @@
 export default {
-    plugings: {
-        "@tailwindss/postcss": {},
+    plugins: {
+        "@tailwindcss/postcss": {},
     },
 }
