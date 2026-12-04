@@ -11,7 +11,7 @@ import {
 export const metadata: Metadata = {
     title: "Problem Statement — PromptShield AI",
     description:
-        "Engineering and security challenges motivating local prompt analysis, risk detection, scope prediction, and deterministic hardening.",
+        "Engineering and security challenges motivating pre-execution prompt analysis, risk detection, scope prediction, and deterministic hardening.",
 }
 
 const riskChallenges = [
@@ -50,7 +50,7 @@ export default function ProblemStatementPage() {
         <DocPage
             category="Introduction"
             title="Problem Statement"
-            summary="Why pre-execution prompt security, architectural vulnerability analysis, and model comparison require a deterministic, 100% local engineering pipeline."
+            summary="Security, privacy, and model-selection challenges that arise when developer prompts are sent to AI systems without pre-execution analysis."
         >
             <DocSection title="Core Engineering Challenges">
                 <p>
@@ -88,22 +88,6 @@ export default function ProblemStatementPage() {
                         </tbody>
                     </table>
                 </DocTableWrapper>
-            </DocSection>
-
-            <DocSection title="Requirement for Offline Execution">
-                <p>
-                    Relying on cloud-hosted moderation or analysis APIs defeats
-                    confidentiality when inspecting prompts that may contain
-                    credentials or proprietary requirements. Guardvane /
-                    PromptShield AI addresses this constraint by executing all
-                    security classification, tokenization heuristics, cost
-                    estimation, ranking, and prompt hardening{" "}
-                    <strong className="font-medium text-foreground">
-                        100% locally
-                    </strong>{" "}
-                    with zero outbound network calls to external LLM provider
-                    APIs.
-                </p>
 
                 <DocCallout label="Scope & Interpretation Boundary">
                     Application risk labels denote potential architectural
@@ -129,4 +113,3 @@ export default function ProblemStatementPage() {
         </DocPage>
     )
 }
-

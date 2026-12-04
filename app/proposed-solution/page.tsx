@@ -1,89 +1,38 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
-import {
-    DocCallout,
-    DocPage,
-    DocSection,
-    DocTableWrapper,
-} from "../../components/docs/doc-page"
+import { DocPage, DocSection } from "../../components/docs/doc-page"
 
 export const metadata: Metadata = {
     title: "Proposed Solution — PromptShield AI",
     description:
-        "Unified 10-stage local workflow combining classical ML classification, multi-criteria model ranking, and deterministic prompt hardening.",
+        "Solution statement and structured design plan describing how PromptShield AI resolves prompt security, architectural risk, model selection, and prompt hardening challenges.",
 }
 
-const pipelineStages = [
+const solutionPlan = [
     {
         step: "01",
-        stage: "Sensitive Data Scan",
-        component: "analyzers/sensitive_data_detector.py",
-        purpose:
-            "Detects 9 secret patterns (OpenAI, Anthropic, Google, GitHub, AWS, JWT, private key headers, DB URIs, hardcoded passwords) and masks matches locally.",
+        title: "Pre-Execution Secret Detection & Redaction",
+        detail: "Scan raw developer prompts locally for exposed credentials, API keys, private keys, database connection strings, and hardcoded passwords, replacing sensitive tokens with environment-variable references before any downstream processing.",
     },
     {
         step: "02",
-        stage: "Prompt Security",
-        component: "analyzers/prompt_security_analyzer.py",
-        purpose:
-            "Runs the binary MPDD v2.1.0 TF-IDF + LogisticRegression classifier (threshold 0.50) to identify adversarial malice or jailbreak attempts.",
+        title: "Prompt Injection & Malicious Intent Screening",
+        detail: "Evaluate each prompt through a dedicated binary security classifier prior to execution to separate legitimate software engineering requests from instruction-override and jailbreak attempts.",
     },
     {
         step: "03",
-        stage: "Application Risk Analysis",
-        component: "analyzers/prompt_analyzer.py",
-        purpose:
-            "Combines the 15-label OvR classifier, >35-word segmentation, explicit control/negation extraction, cosmetic frontend scoping, and regex path_traversal rules.",
+        title: "Control-Aware Architectural Risk Assessment",
+        detail: "Inspect natural-language requirements across 15 application vulnerability risk categories while extracting explicitly stated security controls and negations, distinguishing confirmed risks from potential attack surfaces.",
     },
     {
         step: "04",
-        stage: "Task Classification",
-        component: "analyzers/model_comparison/task_classifier.py",
-        purpose:
-            "Hybridizes TF-IDF + LogisticRegression (v1 default, v4 opt-in) with DOMAIN_PATTERNS across 6 canonical classes and 10 software engineering subdomains.",
+        title: "Task & Scope-Driven Multi-Criteria Model Selection",
+        detail: "Classify the engineering task and predict required implementation scope (frontend, backend, database, API, authentication, and external integrations) to compare and rank foundation models, IDE assistants, and AI app builders within isolated categories using transparent token, cost, and suitability criteria.",
     },
     {
         step: "05",
-        stage: "Implementation Scope",
-        component: "analyzers/implementation_scope_predictor.py",
-        purpose:
-            "Predicts primary_scope (6 classes), 6 calibrated binary requirement flags, and 3 secondary targets (v1 baseline default, v2 opt-in).",
-    },
-    {
-        step: "06",
-        stage: "Feature Extraction",
-        component: "analyzers/model_comparison/feature_extractor.py",
-        purpose:
-            "Extracts token, structural, and complexity features consumed by suitability scoring and cost modeling.",
-    },
-    {
-        step: "07",
-        stage: "Multi-Category Comparison",
-        component: "analyzers/model_comparison/engine.py",
-        purpose:
-            "Ranks foundation models, IDE assistants, and AI app builders in strict category isolation via WSM or TOPSIS without fabricating third-party benchmarks.",
-    },
-    {
-        step: "08",
-        stage: "Deterministic Hardening",
-        component: "analyzers/prompt_optimizer.py",
-        purpose:
-            "Replaces inline secrets with os.environ.get(...), applies structural branches (educational, adversarial, software engineering), preserves controls, and checks token budgets.",
-    },
-    {
-        step: "09",
-        stage: "Post-Optimization Re-Analysis",
-        component: "analyzers/workflow_orchestrator.py",
-        purpose:
-            "Re-runs analyze_prompt(optimized) and comparison_engine.compare_prompt(optimized) to verify security and suitability after rewriting.",
-    },
-    {
-        step: "10",
-        stage: "Before / After Deltas",
-        component: "analyzers/workflow_orchestrator.py",
-        purpose:
-            "Reports token count deltas, estimated input/output cost changes, resolved risk counts, and ranking shift deltas.",
+        title: "Deterministic Prompt Hardening & Re-Verification",
+        detail: "Rewrite prompts using reproducible rule-based transformations—preserving declared safeguards, injecting targeted security controls, and validating target model token budgets—then re-analyze the hardened prompt to verify reduced risk and measurable deltas.",
     },
 ]
 
@@ -92,121 +41,50 @@ export default function ProposedSolutionPage() {
         <DocPage
             category="Introduction"
             title="Proposed Solution"
-            summary="A single local orchestration backbone unifying security inspection, implementation scope prediction, multi-criteria model ranking, and deterministic prompt hardening."
+            summary="Solution statement and design plan explaining how PromptShield AI addresses pre-execution prompt security, architectural risk analysis, and structured model selection."
         >
-            <DocSection title="Unified Local Architecture">
+            <DocSection title="Solution Statement">
                 <p>
-                    Guardvane / PromptShield AI integrates classical{" "}
-                    <code className="rounded bg-surface px-1.5 py-0.5 text-xs">
-                        scikit-learn
-                    </code>{" "}
-                    TF-IDF classifiers, deterministic security and control
-                    parsers, a multi-criteria decision analysis (MCDM) ranking
-                    engine (<code className="rounded bg-surface px-1.5 py-0.5 text-xs">WSM</code>{" "}
-                    / <code className="rounded bg-surface px-1.5 py-0.5 text-xs">TOPSIS</code>),
-                    and a rule-based prompt hardening engine inside one offline
-                    Python service.
-                </p>
-
-                <p>
-                    All entrypoints—including FastAPI endpoints (
-                    <code className="rounded bg-surface px-1.5 py-0.5 text-xs">
-                        POST /workflow
-                    </code>
-                    ,{" "}
-                    <code className="rounded bg-surface px-1.5 py-0.5 text-xs">
-                        POST /optimize
-                    </code>
-                    ), the main workspace CLI (
-                    <code className="rounded bg-surface px-1.5 py-0.5 text-xs">
-                        cli.py
-                    </code>
-                    ), and the guided workflow CLI (
-                    <code className="rounded bg-surface px-1.5 py-0.5 text-xs">
-                        workflow_cli.py
-                    </code>
-                    )—delegate to{" "}
-                    <code className="rounded bg-surface px-1.5 py-0.5 text-xs">
-                        analyzers/workflow_orchestrator.py::execute_unified_workflow()
-                    </code>
-                    .
+                    PromptShield AI addresses the risks of uninspected AI
+                    prompting by introducing a structured, pre-execution
+                    analysis and deterministic hardening pipeline that operates
+                    before a prompt reaches any external model or development
+                    workflow. Instead of relying on ad-hoc manual review or
+                    sending sensitive prompts to third-party moderation
+                    services, the platform evaluates security exposure,
+                    architectural risk, engineering scope, and model suitability
+                    in one coordinated local pass.
                 </p>
             </DocSection>
 
-            <DocSection title="Ten-Stage Execution Pipeline">
-                <DocTableWrapper>
-                    <table className="w-full border-collapse text-left text-sm">
-                        <thead className="border-b border-border bg-surface-subtle text-xs font-medium text-muted">
-                            <tr>
-                                <th className="px-4 py-3">Stage</th>
-                                <th className="px-4 py-3">Subsystem</th>
-                                <th className="px-4 py-3">Module</th>
-                                <th className="px-4 py-3">Function</th>
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y divide-border">
-                            {pipelineStages.map((item) => (
-                                <tr key={item.step} className="align-top">
-                                    <td className="px-4 py-3 font-mono text-xs text-primary">
-                                        {item.step}
-                                    </td>
-                                    <td className="px-4 py-3 font-medium text-foreground">
-                                        {item.stage}
-                                    </td>
-                                    <td className="px-4 py-3 font-mono text-xs text-muted">
-                                        {item.component}
-                                    </td>
-                                    <td className="px-4 py-3 text-muted">
-                                        {item.purpose}
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </DocTableWrapper>
-            </DocSection>
-
-            <DocSection title="Deterministic Hardening & Evidence Partitioning">
-                <p>
-                    Rather than rewriting prompts with an external generative
-                    model,{" "}
-                    <code className="rounded bg-surface px-1.5 py-0.5 text-xs">
-                        LocalPromptOptimizer
-                    </code>{" "}
-                    applies reproducible rules: secrets are substituted with{" "}
-                    <code className="rounded bg-surface px-1.5 py-0.5 text-xs">
-                        os.environ.get(...)
-                    </code>
-                    , confirmed vulnerabilities receive targeted security
-                    controls, and outputs are partitioned into three evidence
-                    tiers:{" "}
-                    <code className="rounded bg-surface px-1.5 py-0.5 text-xs">
-                        confirmed_vulnerability
-                    </code>
-                    ,{" "}
-                    <code className="rounded bg-surface px-1.5 py-0.5 text-xs">
-                        potential_attack_surface
-                    </code>
-                    , and{" "}
-                    <code className="rounded bg-surface px-1.5 py-0.5 text-xs">
-                        not_identified_from_info
-                    </code>
-                    .
+            <DocSection title="Solution Design Plan">
+                <p className="text-muted">
+                    To resolve each challenge identified in the problem
+                    statement systematically, the solution is constructed around
+                    five sequential stages:
                 </p>
 
-                <DocCallout label="Next Reading">
-                    Explore the module layout, API endpoints, and MCDM ranking
-                    formulae in{" "}
-                    <Link
-                        href="/system-architecture"
-                        className="font-medium text-primary underline underline-offset-4"
-                    >
-                        System Architecture
-                    </Link>
-                    .
-                </DocCallout>
+                <ol className="divide-y divide-border border-y border-border">
+                    {solutionPlan.map((item) => (
+                        <li
+                            key={item.step}
+                            className="flex flex-col gap-1.5 py-4 sm:flex-row sm:gap-6"
+                        >
+                            <span className="shrink-0 font-mono text-xs font-medium text-primary sm:w-14 sm:pt-1">
+                                Step {item.step}
+                            </span>
+                            <div>
+                                <h3 className="text-sm font-semibold text-foreground">
+                                    {item.title}
+                                </h3>
+                                <p className="mt-1 text-sm leading-relaxed text-muted">
+                                    {item.detail}
+                                </p>
+                            </div>
+                        </li>
+                    ))}
+                </ol>
             </DocSection>
         </DocPage>
     )
 }
-
