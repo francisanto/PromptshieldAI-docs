@@ -33,54 +33,61 @@
     --font-mono: var(--font-geist-mono);
 }
 
-* {
-    box-sizing: border-box;
-}
+@layer base {
+    * {
+        box-sizing: border-box;
+    }
 
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-}
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+    }
 
-body {
-    margin: 0;
-    background: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-    font-size: 0.9375rem;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-}
+    body {
+        margin: 0;
+        background: var(--background);
+        color: var(--foreground);
+        font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+        font-size: 0.9375rem;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
 
-h1,
-h2,
-h3,
-h4 {
-    letter-spacing: -0.015em;
-    color: var(--foreground);
-}
+    h1,
+    h2,
+    h3,
+    h4 {
+        letter-spacing: -0.015em;
+        color: var(--foreground);
+    }
 
-code,
-pre {
-    font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-}
+    code,
+    pre {
+        font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+    }
 
-button {
-    cursor: pointer;
-}
+    code:not(pre code) {
+        overflow-wrap: anywhere;
+    }
 
-button,
-a {
-    transition: background-color 150ms ease,
-        color 150ms ease,
-        border-color 150ms ease;
-}
+    button {
+        cursor: pointer;
+    }
 
-a:focus-visible,
-button:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
+    button,
+    a {
+        transition: background-color 150ms ease,
+            color 150ms ease,
+            border-color 150ms ease;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex]:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+    }
 }
 
 ::selection {

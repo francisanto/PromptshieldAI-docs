@@ -71,7 +71,12 @@ export function DocCallout({ label, children }: DocCalloutProps) {
 
 export function DocTableWrapper({ children }: { children: ReactNode }) {
     return (
-        <div className="overflow-x-auto rounded-md border border-border">
+        <div
+            tabIndex={0}
+            role="region"
+            aria-label="Data table"
+            className="overflow-x-auto rounded-md border border-border"
+        >
             {children}
         </div>
     )

@@ -55,19 +55,29 @@ function SidebarNavList({
 
 export default function Sidebar() {
     const pathname = usePathname()
-    const [mobileOpen, setMobileOpen] = useState(false)
+    const [openForPath, setOpenForPath] = useState<string | null>(null)
+    const mobileOpen = openForPath === pathname
     const activeTitle = getActivePageTitle(pathname)
 
     return (
         <>
             {/* Mobile collapsible documentation navigation */}
-            <div className="border-b border-border bg-background md:hidden">
+            <div
+                className="border-b border-border bg-background md:hidden"
+                onKeyDown={(event) => {
+                    if (event.key === "Escape" && mobileOpen) {
+                        setOpenForPath(null)
+                    }
+                }}
+            >
                 <div className="px-6 py-2.5">
                     <button
                         type="button"
                         aria-expanded={mobileOpen}
                         aria-controls="mobile-doc-nav"
-                        onClick={() => setMobileOpen((prev) => !prev)}
+                        onClick={() =>
+                            setOpenForPath(mobileOpen ? null : pathname)
+                        }
                         className="flex w-full items-center justify-between rounded-md border border-border bg-surface-subtle px-3 py-2 text-left text-sm text-foreground"
                     >
                         <span className="truncate">
@@ -99,7 +109,7 @@ export default function Sidebar() {
                         >
                             <SidebarNavList
                                 pathname={pathname}
-                                onNavigate={() => setMobileOpen(false)}
+                                onNavigate={() => setOpenForPath(null)}
                             />
                         </nav>
                     )}
