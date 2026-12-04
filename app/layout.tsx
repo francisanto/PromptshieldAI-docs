@@ -52,7 +52,7 @@ export default function RootLayout({
 
                 <Navbar />
 
-                <div className="mx-auto flex max-w-[1440px]">
+                <div className="mx-auto flex max-w-[1440px] flex-col md:flex-row">
                     <Sidebar />
 
                     <main

@@ -4,11 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ShieldCheck } from "lucide-react"
 
-const navItems = [
-    { label: "Documentation", href: "/" },
-    { label: "Research", href: "/#evaluation" },
-    { label: "System Design", href: "/#workflow" },
-]
+import { TOP_NAV_ITEMS, isTopNavActive } from "../../lib/navigation"
 
 export default function Navbar() {
     const pathname = usePathname()
@@ -38,17 +34,19 @@ export default function Navbar() {
                     aria-label="Primary navigation"
                     className="flex items-center gap-5 sm:gap-7"
                 >
-                    {navItems.map((item) => {
-                        const isActive =
-                            item.href === "/" && pathname === "/"
+                    {TOP_NAV_ITEMS.map((item) => {
+                        const active = isTopNavActive(
+                            pathname,
+                            item.matchPrefixes
+                        )
 
                         return (
                             <Link
                                 key={item.label}
                                 href={item.href}
-                                aria-current={isActive ? "page" : undefined}
+                                aria-current={active ? "page" : undefined}
                                 className={`border-b-2 py-1 text-sm whitespace-nowrap ${
-                                    isActive
+                                    active
                                         ? "border-primary font-medium text-primary"
                                         : "border-transparent text-muted hover:text-foreground"
                                 }`}
