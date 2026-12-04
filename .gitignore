@@ -3,6 +3,16 @@ site/
 __pycache__/
 .DS_Store
 __MACOSX/
-.env
-.next/
 node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# TypeScript
+*.tsbuildinfo
+
+# Environment
+.env*
+!.env.example
