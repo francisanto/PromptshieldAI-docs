@@ -48,7 +48,7 @@ const mlArtifacts = [
         artifact: "models/implementation_scope/v2/*.joblib",
         origin: "experiments/implementation_scope/v2/train_v2.py",
         caller: 'implementation_scope_predictor.py (version="v2")',
-        status: "Opt-in (v2.0-guardvane)",
+        status: "Opt-in (v2)",
     },
     {
         artifact: "models/complexity/model.pkl",

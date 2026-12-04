@@ -8,7 +8,7 @@ import { SIDEBAR_SECTIONS } from "../lib/navigation"
 export const metadata: Metadata = {
     title: "PromptShield AI — Project Documentation",
     description:
-        "Official engineering documentation, architecture, datasets, and research evaluation for Guardvane / PromptShield AI.",
+        "Official engineering documentation, architecture, datasets, and research evaluation for PromptShield AI.",
 }
 
 const projectFacts = [
@@ -123,7 +123,7 @@ export default function HomePage() {
             {/* 1. Project Introduction */}
             <header className="border-b border-border pb-8">
                 <p className="mb-2.5 font-mono text-xs font-medium tracking-wider text-primary uppercase">
-                    Final Project Documentation · Guardvane / PromptShield AI
+                    Final Project Documentation · PromptShield AI
                 </p>
 
                 <h1 className="font-serif text-3xl leading-tight font-medium tracking-tight text-foreground sm:text-4xl">
@@ -132,7 +132,7 @@ export default function HomePage() {
                 </h1>
 
                 <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
-                    Guardvane / PromptShield AI is an offline Python engineering
+                    PromptShield AI is an offline Python engineering
                     platform that analyzes developer prompts prior to execution.
                     It integrates{" "}
                     <code className="rounded bg-surface px-1.5 py-0.5 text-xs text-foreground">

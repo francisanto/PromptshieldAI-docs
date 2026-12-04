@@ -2,7 +2,6 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ShieldCheck } from "lucide-react"
 
 import { TOP_NAV_ITEMS, isTopNavActive } from "../../lib/navigation"
 
@@ -16,12 +15,6 @@ export default function Navbar() {
                     href="/"
                     className="flex shrink-0 items-center gap-2.5 rounded-md py-1"
                 >
-                    <ShieldCheck
-                        size={20}
-                        strokeWidth={1.75}
-                        className="text-primary"
-                        aria-hidden="true"
-                    />
                     <span className="text-base font-semibold tracking-tight text-foreground">
                         PromptShield AI
                     </span>

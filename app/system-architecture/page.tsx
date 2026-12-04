@@ -290,10 +290,8 @@ export default function SystemArchitecturePage() {
                         Version Resolution Precedence
                     </h3>
                     <p className="text-muted">
-                        <code className="rounded bg-surface px-1.5 py-0.5 text-xs">
-                            GUARDVANE_TASK_CLASSIFIER_VERSION
-                        </code>{" "}
-                        selects <code className="rounded bg-surface px-1.5 py-0.5 text-xs">v1</code>{" "}
+                        Environment-level task classifier overrides accept{" "}
+                        <code className="rounded bg-surface px-1.5 py-0.5 text-xs">v1</code>{" "}
                         (default) or{" "}
                         <code className="rounded bg-surface px-1.5 py-0.5 text-xs">v4</code>
                         . Explicit Python arguments, API payload parameters (
