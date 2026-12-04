@@ -1,12 +1,36 @@
-import type { ReactNode } from 'react'
+import type { Metadata } from "next"
+import type { ReactNode } from "react"
+
+import {
+    Geist,
+    Geist_Mono,
+    Newsreader,
+} from "next/font/google"
+
+import Sidebar from "../components/layout/sidebar"
+import Navbar from "../components/layout/navbar"
+
 import "./globals.css"
-import Sidebar from '../components/layout/sidebar'
-import Navbar from '../components/layout/navbar'
 
+const geist = Geist({
+    subsets: ["latin"],
+    variable: "--font-geist",
+})
 
-export const metadata = {
-    title: 'PromptShield AI Documentation',
-    description: 'Official technical documentation for PromptShield AI',
+const geistMono = Geist_Mono({
+    subsets: ["latin"],
+    variable: "--font-geist-mono",
+})
+
+const newsreader = Newsreader({
+    subsets: ["latin"],
+    variable: "--font-newsreader",
+})
+
+export const metadata: Metadata = {
+    title: "PromptShield AI — Documentation",
+    description:
+        "Engineering documentation, research and evaluation of PromptShield AI.",
 }
 
 export default function RootLayout({
@@ -16,15 +40,23 @@ export default function RootLayout({
 }) {
     return (
         <html lang="en">
-            <body>
-                <div className="flex min-h-screen">
+            <body
+                className={`
+                    ${geist.variable}
+                    ${geistMono.variable}
+                    ${newsreader.variable}
+                    antialiased
+                `}
+            >
+                <Navbar />
+
+                <div className="mx-auto flex max-w-[1600px]">
 
                     <Sidebar />
 
-                    <div className="flex-1 min-w-0">
-                        <Navbar />
-                        <main>{children}</main>
-                    </div>
+                    <main className="min-w-0 flex-1">
+                        {children}
+                    </main>
 
                 </div>
             </body>
