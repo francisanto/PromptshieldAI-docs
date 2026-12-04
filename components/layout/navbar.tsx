@@ -1,78 +1,63 @@
-import Link from "next/link"
+"use client"
 
-import {
-    ShieldCheck,
-    ArrowUpRight,
-    BookOpen,
-} from "lucide-react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { ShieldCheck } from "lucide-react"
+
+const navItems = [
+    { label: "Documentation", href: "/" },
+    { label: "Research", href: "/#evaluation" },
+    { label: "System Design", href: "/#workflow" },
+]
 
 export default function Navbar() {
+    const pathname = usePathname()
+
     return (
         <header className="sticky top-0 z-50 border-b border-border bg-background">
-
-            <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-6 px-6 lg:px-10">
-
-                {/* Brand */}
-
+            <div className="mx-auto flex min-h-16 max-w-[1440px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-2.5 lg:px-10">
                 <Link
                     href="/"
-                    className="flex shrink-0 items-center gap-3"
+                    className="flex shrink-0 items-center gap-2.5 rounded-md py-1"
                 >
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-background">
-                        <ShieldCheck size={20} strokeWidth={1.8} />
-                    </div>
-
-                    <div>
-                        <p className="text-lg font-semibold tracking-tight">
-                            PromptShield AI
-                        </p>
-
-                        <p className="text-[11px] text-muted">
-                            Research & Engineering
-                        </p>
-                    </div>
+                    <ShieldCheck
+                        size={20}
+                        strokeWidth={1.75}
+                        className="text-primary"
+                        aria-hidden="true"
+                    />
+                    <span className="text-base font-semibold tracking-tight text-foreground">
+                        PromptShield AI
+                    </span>
+                    <span className="hidden border-l border-border-strong pl-2.5 text-xs text-muted sm:inline">
+                        Engineering &amp; Research
+                    </span>
                 </Link>
 
-                {/* Main navigation */}
-
-                <nav className="hidden items-center gap-6 md:flex">
-
-                    <Link
-                        href="/"
-                        className="flex items-center gap-2 text-sm font-medium text-primary"
-                    >
-                        <BookOpen size={16} />
-                        Documentation
-                    </Link>
-
-                    <Link
-                        href="/#evaluation"
-                        className="text-sm text-muted hover:text-primary"
-                    >
-                        Research
-                    </Link>
-
-                    <Link
-                        href="/#workflow"
-                        className="hidden text-sm text-muted hover:text-primary lg:block"
-                    >
-                        System Design
-                    </Link>
-
-                </nav>
-
-                {/* External repository */}
-
-                <a
-                    href="https://github.com/francisanto/Backend-PromptShield"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex shrink-0 items-center gap-2 rounded-md border border-border bg-surface-subtle px-3.5 py-2 text-sm font-medium text-foreground hover:bg-surface"
+                <nav
+                    aria-label="Primary navigation"
+                    className="flex items-center gap-5 sm:gap-7"
                 >
-                    GitHub
-                    <ArrowUpRight size={15} />
-                </a>
+                    {navItems.map((item) => {
+                        const isActive =
+                            item.href === "/" && pathname === "/"
 
+                        return (
+                            <Link
+                                key={item.label}
+                                href={item.href}
+                                aria-current={isActive ? "page" : undefined}
+                                className={`border-b-2 py-1 text-sm whitespace-nowrap ${
+                                    isActive
+                                        ? "border-primary font-medium text-primary"
+                                        : "border-transparent text-muted hover:text-foreground"
+                                }`}
+                            >
+                                {item.label}
+                            </Link>
+                        )
+                    })}
+                </nav>
             </div>
         </header>
     )
