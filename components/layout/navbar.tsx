@@ -4,14 +4,13 @@ import {
     ShieldCheck,
     ArrowUpRight,
     BookOpen,
-    Presentation,
 } from "lucide-react"
 
 export default function Navbar() {
     return (
-        <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl">
+        <header className="sticky top-0 z-50 border-b border-border bg-background">
 
-            <div className="mx-auto flex h-[76px] max-w-[1600px] items-center justify-between gap-6 px-5 lg:px-8">
+            <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-6 px-6 lg:px-10">
 
                 {/* Brand */}
 
@@ -19,8 +18,8 @@ export default function Navbar() {
                     href="/"
                     className="flex shrink-0 items-center gap-3"
                 >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary text-white">
-                        <ShieldCheck size={23} />
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-background">
+                        <ShieldCheck size={20} strokeWidth={1.8} />
                     </div>
 
                     <div>
@@ -68,7 +67,7 @@ export default function Navbar() {
                     href="https://github.com/francisanto/Backend-PromptShield"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex shrink-0 items-center gap-2 rounded-full bg-surface px-4 py-2.5 text-sm font-medium hover:bg-[#dce3d0]"
+                    className="flex shrink-0 items-center gap-2 rounded-md border border-border bg-surface-subtle px-3.5 py-2 text-sm font-medium text-foreground hover:bg-surface"
                 >
                     GitHub
                     <ArrowUpRight size={15} />

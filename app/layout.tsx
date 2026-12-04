@@ -41,23 +41,26 @@ export default function RootLayout({
     return (
         <html lang="en">
             <body
-                className={`
-                    ${geist.variable}
-                    ${geistMono.variable}
-                    ${newsreader.variable}
-                    antialiased
-                `}
+                className={`${geist.variable} ${geistMono.variable} ${newsreader.variable} min-h-screen antialiased`}
             >
+                <a
+                    href="#main-content"
+                    className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-background"
+                >
+                    Skip to main content
+                </a>
+
                 <Navbar />
 
-                <div className="mx-auto flex max-w-[1600px]">
-
+                <div className="mx-auto flex max-w-[1440px]">
                     <Sidebar />
 
-                    <main className="min-w-0 flex-1">
+                    <main
+                        id="main-content"
+                        className="min-w-0 flex-1 px-6 py-10 sm:px-10 lg:px-14"
+                    >
                         {children}
                     </main>
-
                 </div>
             </body>
         </html>

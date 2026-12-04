@@ -62,7 +62,7 @@ const sections = [
 
 export default function Sidebar() {
     return (
-        <aside className="sticky top-[76px] hidden h-[calc(100dvh-76px)] w-[270px] shrink-0 flex-col overflow-y-auto px-5 py-8 md:flex">
+        <aside className="sidebar-scroll sticky top-16 hidden h-[calc(100dvh-4rem)] w-64 shrink-0 flex-col overflow-y-auto border-r border-border px-4 py-8 md:flex">
 
             <div className="space-y-7">
 
@@ -80,10 +80,10 @@ export default function Sidebar() {
 
                                 const className = `
                                     flex w-full items-center gap-3
-                                    rounded-full px-3 py-2.5
+                                    rounded-md px-3 py-2
                                     text-left text-[13px]
                                     ${active
-                                        ? "bg-[#dde4d0] font-medium text-primary"
+                                        ? "bg-primary-light font-medium text-primary"
                                         : "text-foreground hover:bg-surface"
                                     }
                                 `
@@ -127,7 +127,7 @@ export default function Sidebar() {
                         href="https://github.com/francisanto/PromptshieldAI-docs"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between rounded-full px-3 py-2 text-sm text-muted hover:bg-surface"
+                        className="flex items-center justify-between rounded-md px-3 py-2 text-sm text-muted hover:bg-surface hover:text-foreground"
                     >
                         Project repository
                         <ArrowUpRight size={15} />
