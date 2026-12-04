@@ -1,0 +1,35 @@
+{
+  "name": "prompt_doc",
+  "version": "1.0.0",
+  "description": "Offline platform documentation for **Guardvane / PromptShield AI**: local prompt security classification, architectural vulnerability risk assessment, credential redaction, implementation scope prediction, multi-criteria AI comparison (`foundation_model`, `ide_assistant`, `app_builder`), and deterministic prompt hardening.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/francisanto/PromptshieldAI-docs.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/francisanto/PromptshieldAI-docs/issues"
+  },
+  "homepage": "https://github.com/francisanto/PromptshieldAI-docs#readme",
+  "dependencies": {
+    "next": "^16.5.0",
+    "nextra": "^4.6.1",
+    "nextra-theme-docs": "^4.6.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "private": true
+}
