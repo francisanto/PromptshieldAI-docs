@@ -75,3 +75,4 @@ export function getActivePageTitle(pathname: string): string {
     }
     return "Documentation"
 }
+
