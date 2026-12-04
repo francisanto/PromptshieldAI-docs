@@ -114,7 +114,7 @@ const sectionDescriptions: Record<string, string> = {
     "Research & Results":
         "Master train/test metrics, Prompt Injection evaluation, CV protocols, and test verification.",
     Resources:
-        "Repository artifact inventory, academic citations, verified links, and publication boundaries.",
+        "Dataset record counts, references, and verified repository and dataset links.",
 }
 
 export default function HomePage() {
