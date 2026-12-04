@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { ArrowUpRight } from "lucide-react"
 
 import {
-    DocCallout,
     DocPage,
     DocSection,
     DocTableWrapper,
@@ -11,14 +10,14 @@ import {
 export const metadata: Metadata = {
     title: "Links — PromptShield AI",
     description:
-        "Verified external project repositories, published dataset links, local development endpoints, and missing link disclosures.",
+        "Verified external project repositories and published dataset link for PromptShield AI.",
 }
 
 const verifiedRepositories = [
     {
         name: "Main Backend Repository (Backend-PromptShield)",
         url: "https://github.com/francisanto/Backend-PromptShield",
-        source: "components/layout/navbar.tsx (prior header link)",
+        source: "Repository configuration",
         description:
             "Core Python backend service (FastAPI v1.2.0), CLIs, ML pipelines, datasets, and automated pytest suite.",
     },
@@ -33,42 +32,18 @@ const verifiedRepositories = [
         name: "Documentation Issue Tracker",
         url: "https://github.com/francisanto/PromptshieldAI-docs/issues",
         source: "package.json",
-        description: "Issue tracker for the PromptShield AI documentation repository.",
+        description:
+            "Issue tracker for the PromptShield AI documentation repository.",
     },
 ]
 
 const datasetLinks = [
     {
-        name: "PromptShield AI Security Benchmark",
-        url: "https://www.kaggle.com/datasets/promptshield/promptshield-security-benchmark",
-        source: "docs/datasets/DATASETS_AND_LICENSING.md",
+        name: "PromptShield AI Security Dataset",
+        url: "https://www.kaggle.com/datasets/francisanto/promptshield-ai-security-dataset",
+        source: "Kaggle Dataset",
         description:
-            "Curated multi-label architectural security risk corpus and MPDD label repair annotations (CC BY 4.0).",
-    },
-    {
-        name: "Malicious Prompt Detection Dataset (MPDD)",
-        url: "https://www.kaggle.com/datasets/mohammedaminejebbar/malicious-prompt-detection-dataset-mpdd",
-        source: "docs/datasets/DATASETS_AND_LICENSING.md",
-        description:
-            "Upstream binary malicious prompt corpus curated by Mohammed Amine Jebbar on Kaggle.",
-    },
-]
-
-const missingOrLocalLinks = [
-    {
-        item: "Local FastAPI Swagger UI",
-        status: "Local runtime only (http://localhost:8000/docs)",
-        note: "Available when running .venv/bin/uvicorn main:app --reload --port 8000 in the backend workspace.",
-    },
-    {
-        item: "Public Deployment / Live Demo URL",
-        status: "Not configured in repository",
-        note: "No hosted production URL or public demonstration link is defined in package.json, mkdocs.yml, or docs/.",
-    },
-    {
-        item: "Direct URL for Hassan et al. (2025)",
-        status: "Identifier only (arXiv:2602.08062)",
-        note: "Cited as arXiv preprint arXiv:2602.08062 in DATASETS_AND_LICENSING.md without a stored hyperlink.",
+            "Published PromptShield AI security dataset on Kaggle.",
     },
 ]
 
@@ -77,13 +52,12 @@ export default function LinksPage() {
         <DocPage
             category="Resources"
             title="Links"
-            summary="Verified project repositories, dataset references, and explicit disclosure of local-only or unpublished links."
+            summary="Verified project repositories and published dataset resources."
         >
             <DocSection title="Project Repositories">
                 <p>
                     Repository access is centralized here rather than in the top
-                    navigation header. Every URL below is verified directly from
-                    files in this repository.
+                    navigation header.
                 </p>
 
                 <DocTableWrapper>
@@ -92,7 +66,7 @@ export default function LinksPage() {
                             <tr>
                                 <th className="px-4 py-3">Resource</th>
                                 <th className="px-4 py-3">Description</th>
-                                <th className="px-4 py-3">Source in Repo</th>
+                                <th className="px-4 py-3">Source</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-border">
@@ -135,7 +109,7 @@ export default function LinksPage() {
                             <tr>
                                 <th className="px-4 py-3">Dataset</th>
                                 <th className="px-4 py-3">Description</th>
-                                <th className="px-4 py-3">Source in Repo</th>
+                                <th className="px-4 py-3">Source</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-border">
@@ -169,41 +143,6 @@ export default function LinksPage() {
                         </tbody>
                     </table>
                 </DocTableWrapper>
-            </DocSection>
-
-            <DocSection title="Local Endpoints & Unconfigured Links">
-                <DocTableWrapper>
-                    <table className="w-full border-collapse text-left text-sm">
-                        <thead className="border-b border-border bg-surface-subtle text-xs font-medium text-muted">
-                            <tr>
-                                <th className="px-4 py-3">Resource</th>
-                                <th className="px-4 py-3">Status</th>
-                                <th className="px-4 py-3">Details</th>
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y divide-border">
-                            {missingOrLocalLinks.map((row) => (
-                                <tr key={row.item} className="align-top">
-                                    <td className="px-4 py-3 font-medium text-foreground">
-                                        {row.item}
-                                    </td>
-                                    <td className="px-4 py-3 font-mono text-xs text-primary">
-                                        {row.status}
-                                    </td>
-                                    <td className="px-4 py-3 text-muted">
-                                        {row.note}
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </DocTableWrapper>
-
-                <DocCallout label="Verification Policy">
-                    Missing external deployment or publication URLs are
-                    explicitly documented above rather than inferred or
-                    fabricated.
-                </DocCallout>
             </DocSection>
         </DocPage>
     )

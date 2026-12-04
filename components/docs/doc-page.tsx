@@ -3,8 +3,8 @@ import type { ReactNode } from "react"
 interface DocPageProps {
     category: string
     title: string
-    summary: string
-    children: ReactNode
+    summary?: string
+    children?: ReactNode
 }
 
 export function DocPage({
@@ -24,12 +24,16 @@ export function DocPage({
                     {title}
                 </h1>
 
-                <p className="mt-3.5 max-w-2xl text-base leading-relaxed text-muted">
-                    {summary}
-                </p>
+                {summary ? (
+                    <p className="mt-3.5 max-w-2xl text-base leading-relaxed text-muted">
+                        {summary}
+                    </p>
+                ) : null}
             </header>
 
-            <div className="divide-y divide-border">{children}</div>
+            {children ? (
+                <div className="divide-y divide-border">{children}</div>
+            ) : null}
         </article>
     )
 }
